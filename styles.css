@@ -31,6 +31,11 @@ img {
   --cta-border: rgba(253, 184, 19, 0.55);
   --cta-shadow: 0 8px 24px -10px rgba(253, 184, 19, 0.55);
   --subcopy-shadow: 0 1px 8px rgba(255, 255, 255, 0.4);
+  /* Day: dark text over a bright sky → a soft light halo lifts it off any
+     darker cloud patches. The inverted accent (white) gets a dark halo so it
+     stays readable over the bright sky. */
+  --h1-halo: 0 1px 2px rgba(255, 255, 255, 0.65), 0 2px 16px rgba(255, 255, 255, 0.55);
+  --h1-halo-negative: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
 .solar-hero[data-mode='night'] {
@@ -42,6 +47,10 @@ img {
   --cta-border: rgba(79, 127, 255, 0.55);
   --cta-shadow: 0 8px 24px -10px rgba(79, 127, 255, 0.55);
   --subcopy-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+  /* Night: light text over a dark sky → a dark halo. The inverted accent
+     (near-black) gets a light halo so it doesn't disappear into the dark. */
+  --h1-halo: 0 1px 2px rgba(0, 0, 0, 0.6), 0 2px 18px rgba(0, 0, 0, 0.65);
+  --h1-halo-negative: 0 1px 2px rgba(255, 255, 255, 0.6), 0 2px 18px rgba(255, 255, 255, 0.6);
 }
 
 /* ---------- Section ---------- */
@@ -278,6 +287,10 @@ img {
   font-weight: 700;
   line-height: 1.06;
   text-wrap: balance;
+  /* Mode-aware halo keeps the headline legible over the photographic sky in
+     both day and night. */
+  text-shadow: var(--h1-halo);
+  transition: text-shadow 800ms ease;
 }
 
 @media (min-width: 640px) {
@@ -299,7 +312,10 @@ img {
 
 .negative {
   color: var(--negative-text);
-  transition: color 800ms ease;
+  /* The inverted accent needs the opposite halo from the rest of the line so
+     white-on-bright-day and black-on-dark-night both stay readable. */
+  text-shadow: var(--h1-halo-negative);
+  transition: color 800ms ease, text-shadow 800ms ease;
 }
 
 /* Floating bottom block */

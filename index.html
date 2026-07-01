@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0B0E" />
+    <title>Solar — Parallax Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <section id="solar-hero" class="solar-hero" data-mode="day">
+      <!-- BG layer -->
+      <div class="bg-wrap" data-layer="bg">
+        <div class="bg-scale">
+          <img
+            class="bg-img"
+            data-bg="day"
+            src="./assets/bg-day.png"
+            alt=""
+            draggable="false"
+          />
+          <img
+            class="bg-img"
+            data-bg="night"
+            src="./assets/bg-night.png"
+            alt=""
+            draggable="false"
+            style="opacity: 0"
+          />
+        </div>
+      </div>
+
+      <!-- Night tint -->
+      <div class="tint" aria-hidden="true"></div>
+
+      <!-- Top scrim -->
+      <div class="top-scrim" aria-hidden="true"></div>
+
+      <!-- Bottom blur strip -->
+      <div class="bottom-blur" aria-hidden="true"></div>
+
+      <!-- House layer -->
+      <div class="house-wrap" data-layer="house">
+        <div class="house-inner">
+          <img
+            class="house-img"
+            data-house="day"
+            data-chroma="day"
+            src="./assets/house-day.png"
+            alt="Modern residential house with rooftop solar panels"
+            draggable="false"
+          />
+          <img
+            class="house-img night"
+            data-house="night"
+            data-chroma="night"
+            src="./assets/house-night.png"
+            alt=""
+            draggable="false"
+            style="opacity: 0"
+          />
+        </div>
+      </div>
+
+      <!-- UI layer -->
+      <div class="ui-wrap" data-layer="ui">
+        <header class="ui-header">
+          <div class="brand" data-anim="brand">sunhaus</div>
+          <div data-anim="cta">
+            <button class="cta" type="button">Get an Instant Quote</button>
+          </div>
+        </header>
+
+        <div class="headline" data-anim="headline">
+          <h1>
+            <span class="line">$0 Electricity Bills</span>
+            <span class="line">
+              <span class="negative">for the next</span> 7 Years
+            </span>
+          </h1>
+        </div>
+
+        <div class="floating-bottom">
+          <div class="toggle-wrap" data-anim="toggle">
+            <div
+              class="solar-toggle"
+              role="tablist"
+              aria-label="Time of day"
+            >
+              <span class="pill" aria-hidden="true"></span>
+              <button
+                class="toggle-btn active"
+                data-mode="day"
+                role="tab"
+                aria-selected="true"
+                type="button"
+              >
+                <span class="label">Morning</span>
+                <span class="sub">$0 for Electricity</span>
+              </button>
+              <button
+                class="toggle-btn"
+                data-mode="night"
+                role="tab"
+                aria-selected="false"
+                type="button"
+              >
+                <span class="label">Night</span>
+                <span class="sub">$0 for Electricity</span>
+              </button>
+            </div>
+          </div>
+          <p class="subcopy" data-anim="subcopy">
+            Forget the energy market, weather conditions and seasons. Our smart
+            controller guarantees you get no electricity bill for seven years.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Climate proof ================= -->
+    <section class="climate-proof" id="climate">
+      <div class="section-inner">
+        <header class="section-head section-head--lg" data-reveal>
+          <span class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Engineered for every climate
+          </span>
+          <h2>
+            One panel.<br />
+            <span class="text-accent">Every season.</span>
+          </h2>
+          <p class="section-lede">
+            From +50&deg;C desert sun to sub-zero alpine nights and the storms
+            in between. Same panel. Same output. No exceptions.
+          </p>
+        </header>
+
+        <div class="climate-stage" data-reveal>
+          <div class="climate-scenes">
+            <!-- Scene 1 — Sun -->
+            <article class="climate-scene scene--sun">
+              <div class="scene-bg" aria-hidden="true"></div>
+              <div class="scene-glow scene-glow--sun" aria-hidden="true"></div>
+
+              <!-- The sun itself: core + radiating UV corona -->
+              <svg
+                class="scene-sun"
+                viewBox="-100 -100 200 200"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="sunCore" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#fff8dc" />
+                    <stop offset="40%" stop-color="#ffd766" />
+                    <stop offset="100%" stop-color="#ff9a3c" />
+                  </radialGradient>
+                </defs>
+                <g
+                  class="sun-corona"
+                  stroke="rgba(255, 225, 150, 0.9)"
+                  stroke-linecap="round"
+                >
+                  <line x1="0"   y1="-55" x2="0"   y2="-94" stroke-width="3" />
+                  <line x1="0"   y1="55"  x2="0"   y2="94"  stroke-width="3" />
+                  <line x1="-55" y1="0"   x2="-94" y2="0"   stroke-width="3" />
+                  <line x1="55"  y1="0"   x2="94"  y2="0"   stroke-width="3" />
+                  <line x1="-39" y1="-39" x2="-66" y2="-66" stroke-width="2.5" />
+                  <line x1="39"  y1="-39" x2="66"  y2="-66" stroke-width="2.5" />
+                  <line x1="-39" y1="39"  x2="-66" y2="66"  stroke-width="2.5" />
+                  <line x1="39"  y1="39"  x2="66"  y2="66"  stroke-width="2.5" />
+                  <line x1="-20" y1="-52" x2="-30" y2="-80" stroke-width="2" />
+                  <line x1="20"  y1="-52" x2="30"  y2="-80" stroke-width="2" />
+                  <line x1="-52" y1="-20" x2="-80" y2="-30" stroke-width="2" />
+                  <line x1="52"  y1="-20" x2="80"  y2="-30" stroke-width="2" />
+                  <line x1="-52" y1="20"  x2="-80" y2="30"  stroke-width="2" />
+                  <line x1="52"  y1="20"  x2="80"  y2="30"  stroke-width="2" />
+                  <line x1="-20" y1="52"  x2="-30" y2="80"  stroke-width="2" />
+                  <line x1="20"  y1="52"  x2="30"  y2="80"  stroke-width="2" />
+                </g>
+                <circle r="38" fill="url(#sunCore)" />
+              </svg>
+
+              <!-- Embers rising from the scorched ground -->
+              <div class="scene-embers" aria-hidden="true"></div>
+              <!-- Heat shimmer on the lower half -->
+              <div class="scene-heat" aria-hidden="true"></div>
+
+              <div class="scene-particles scene-particles--dust" aria-hidden="true"></div>
+              <div class="scene-content">
+                <span class="scene-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+                  </svg>
+                </span>
+                <h3 class="scene-title">Harsh sun &amp; dry air</h3>
+                <p class="scene-desc">
+                  Anti-PID coating and 85&deg;C cell temp. Sand, dust and UV
+                  bounce off.
+                </p>
+              </div>
+            </article>
+
+            <!-- Scene 2 — Storm -->
+            <article class="climate-scene scene--storm">
+              <div class="scene-bg" aria-hidden="true"></div>
+              <div class="scene-rain" aria-hidden="true"></div>
+              <div class="scene-flash" aria-hidden="true"></div>
+
+              <!-- Background bolt (small, far) -->
+              <svg
+                class="scene-bolt scene-bolt--bg"
+                viewBox="0 0 60 200"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M36 4 L22 80 L32 80 L20 160 L44 76 L34 76 Z"
+                  fill="url(#boltGradBg)"
+                />
+                <defs>
+                  <linearGradient id="boltGradBg" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#e8efff" />
+                    <stop offset="100%" stop-color="#7a98d6" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <!-- Main bolt (front, hero) -->
+              <svg
+                class="scene-bolt scene-bolt--main"
+                viewBox="0 0 60 200"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M34 4 L18 96 L30 96 L22 196 L46 90 L32 90 Z"
+                  fill="url(#boltGrad)"
+                />
+                <defs>
+                  <linearGradient id="boltGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="60%" stop-color="#c8d6ff" />
+                    <stop offset="100%" stop-color="#6b86c4" />
+                  </linearGradient>
+                </defs>
+              </svg>
+
+              <!-- Side bolt (right) -->
+              <svg
+                class="scene-bolt scene-bolt--side"
+                viewBox="0 0 60 200"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M30 6 L20 70 L28 70 L18 130 L42 66 L30 66 Z"
+                  fill="url(#boltGradSide)"
+                />
+                <defs>
+                  <linearGradient id="boltGradSide" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#ffffff" />
+                    <stop offset="100%" stop-color="#9cb0e0" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="scene-content">
+                <span class="scene-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 10a4 4 0 0 0-7.8-1.2A3.5 3.5 0 1 0 8 16h9a3 3 0 0 0 1-5.8z" />
+                    <path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2" />
+                  </svg>
+                </span>
+                <h3 class="scene-title">Storms &amp; monsoon</h3>
+                <p class="scene-desc">
+                  IP68 junction box, 25&nbsp;mm hail rating and 5400&nbsp;Pa
+                  wind load.
+                </p>
+              </div>
+            </article>
+
+            <!-- Scene 3 — Snow -->
+            <article class="climate-scene scene--snow">
+              <div class="scene-bg" aria-hidden="true"></div>
+              <div class="scene-particles scene-particles--snow" aria-hidden="true"></div>
+              <div class="scene-content">
+                <span class="scene-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07" />
+                    <path d="M9 4l3 2 3-2M9 20l3-2 3 2M4 9l2 3-2 3M20 9l-2 3 2 3" />
+                  </svg>
+                </span>
+                <h3 class="scene-title">Sub-zero climates</h3>
+                <p class="scene-desc">
+                  Tested down to &minus;40&deg;C. Snow load shedding by
+                  design, no power loss.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- The solar panel that crosses all three scenes -->
+          <div class="solar-panel" aria-hidden="true">
+            <div class="solar-panel-grid"></div>
+            <div class="solar-panel-seam"></div>
+            <div class="solar-panel-gloss"></div>
+          </div>
+        </div>
+
+        <ul class="climate-stats" data-reveal>
+          <li class="climate-stat">
+            <span class="stat-val">&minus;40&deg; / +85&deg;</span>
+            <span class="stat-label">Operating range</span>
+          </li>
+          <li class="climate-stat">
+            <span class="stat-val">5400 Pa</span>
+            <span class="stat-label">Snow &amp; wind load</span>
+          </li>
+          <li class="climate-stat">
+            <span class="stat-val">25 mm</span>
+            <span class="stat-label">Hail impact rating</span>
+          </li>
+          <li class="climate-stat">
+            <span class="stat-val">560 W</span>
+            <span class="stat-label">Peak output</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= How it works ================= -->
+    <section class="how" id="how">
+      <div class="section-inner">
+        <header class="section-head" data-reveal>
+          <span class="eyebrow">How it works</span>
+          <h2>From your address to $0 bills in four steps.</h2>
+          <p class="section-lede">
+            Most homes are activated within 30 days of their first quote.
+          </p>
+        </header>
+
+        <ol class="step-grid">
+          <li class="step-card" data-reveal>
+            <span class="step-num">01</span>
+            <h3>Instant quote</h3>
+            <p>
+              Drop your address. We model your roof, sun hours and tariff in
+              seconds — no sales call required.
+            </p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num">02</span>
+            <h3>Custom design</h3>
+            <p>
+              Our engineers size a system tuned for seven years of $0 bills,
+              not for the brochure.
+            </p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num">03</span>
+            <h3>White-glove install</h3>
+            <p>
+              Permits, install, inspections, utility paperwork — we handle the
+              boring parts. One day on your roof.
+            </p>
+          </li>
+          <li class="step-card" data-reveal>
+            <span class="step-num">04</span>
+            <h3>Activate &amp; forget</h3>
+            <p>
+              Flip the switch. The AI controller takes over. You go back to
+              your life with a quieter inbox.
+            </p>
+          </li>
+        </ol>
+
+        <div class="how-cta" data-reveal>
+          <button class="cta cta-solid" type="button">
+            Get an Instant Quote
+          </button>
+          <span class="how-cta-note">Takes 60 seconds. No credit card.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GSAP from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
